@@ -22,7 +22,9 @@ export const registerSockets = () => {
 
     journal.sheet.render(true, {
       pageId,
-      sheetMode: foundry.appv1.sheets.JournalSheet.VIEW_MODES.SINGLE
+      // -AI: sheetMode: foundry.appv1.sheets.JournalSheet.VIEW_MODES.SINGLE
+      // AI: Open the destination page in single-page mode using the documented V14 option.
+      mode: foundry.applications.sheets.journal.JournalEntrySheet.VIEW_MODES.SINGLE
     });
   });
 };

@@ -1,5 +1,7 @@
 import { CONSTANTS } from "../shared/constants";
 import BlacklistSettings from "./blacklist-settings";
+// AI: Register additional destination and copy settings.
+import { aiRegisterSettings } from "./ai_target-settings";
 const { ArrayField, StringField } = foundry.data.fields;
 
 /** Settings global names */
@@ -31,6 +33,8 @@ const journalEntriesList = () => {
 
 /** Register settings */
 export function registerSettings() {
+  // AI: Initialize the destination configuration menu and new sharing option.
+  aiRegisterSettings();
   // Blacklist hidden setting
   game.settings.register(CONSTANTS.MODULE_NAME, SETTINGS.BLACKLIST, {
     config: false,

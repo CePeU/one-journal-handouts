@@ -1,0 +1,64 @@
+{
+  "id": "one-journal-handouts",
+  "title": "One Journal Handouts",
+  "description": "One Journal Handouts: an easy way to manage and share handouts.",
+  "version": "1.1.0",
+  "library": "false",
+  "compatibility": {
+    "minimum": 14,
+    "verified": 14
+  },
+  "authors": [
+    {
+      "name": "Maxime",
+      "url": "https://github.com/mech-tools",
+      "discord": "Maxime#1562"
+    }
+  ],
+  "relationships": {},
+  "socket": true,
+  "scripts": [],
+  "esmodules": ["./build/one-journal-handouts.js"],
+  "styles": ["./build/one-journal-handouts.css"],
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "json", "hbs"],
+      "paths": ["build/one-journal-handouts.css", "templates/*.hbs", "languages/*.json"]
+    }
+  },
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "languages/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "languages/ai_de.json"
+    },
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "languages/fr.json"
+    },
+    {
+      "lang": "ja",
+      "name": "日本語",
+      "path": "languages/ja.json"
+    },
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "languages/es.json"
+    }
+  ],
+  "url": "",
+  "bugs": "",
+  "changelog": "",
+  "manifest": "",
+  "download": "",
+  "license": "",
+  "readme": "",
+  "media": []
+}

@@ -1,0 +1,41 @@
+{
+  "one-journal-handouts": {
+    "base.validate": "Speichern",
+    "settings": {
+      "gm-journal-name": "Handout-Journal (Welt)",
+      "gm-journal-hint": "Journal mit Handouts, die den Spielern gezeigt werden sollen.",
+      "players-journal-name": "Spielerjournal (Welt)",
+      "players-journal-hint": "Standard-Zieljournal. Gib den Spielern die erforderlichen Leserechte.",
+      "sharing-mode-name": "Freigabemodus (Welt)",
+      "sharing-mode-hint": "Standard behält eine Kopie im Quelljournal. Duplizieren legt eine Kopie im eingestellten Archivjournal an. Löschen entfernt die Seite aus dem Quelljournal.",
+      "duplicated-journal-name": "Archivjournal (Welt)",
+      "duplicated-journal-hint": "Journal für Kopien im Freigabemodus Duplizieren.",
+      "open-page-name": "Seite für die Spielleitung öffnen (Welt)",
+      "open-page-hint": "Öffnet die geteilte Seite auch für die Spielleitung.",
+      "blacklist": {
+        "label": "Benutzerausschlussliste",
+        "name": "Benutzerausschlussliste konfigurieren",
+        "hint": "Bestimmte Benutzer vom automatischen öffnen ausschließen.",
+        "description": "Wähle die Benutzer aus, bei denen das Journal nicht automatisch geÖffnet werden soll."
+      }
+    },
+    "ai": {
+      "targets": "Zusätzliche Zieljournale",
+      "configure": "Zieljournale konfigurieren",
+      "targets-hint": "Füge weitere Ziele hinzu und ändere ihre Reihenfolge per Drag-and-drop. Das eingestellte Spielerjournal steht an erster Stelle.",
+      "choose": "Zieljournal auswählen",
+      "browse": "Alle Journale durchsuchen…",
+      "add": "Hinzufügen",
+      "remove": "Entfernen",
+      "enable-picker": "Auswahl über die Journal-Ordnerstruktur erlauben",
+      "keep-copy": "Original verschieben und Quellkopie behalten",
+      "keep-copy-hint": "Im Freigabemodus Standard wird die ausgewählte Seite mit ihrer ursprünglichen ID verschoben und im Quelljournal eine neue Kopie angelegt. Deaktivieren stellt das bisherige Verhalten wieder her.",
+      "id-conflict": "Im Zieljournal existiert bereits eine Seite mit der ursprünglichen ID.",
+      "move-failed": "Die Seite konnte nicht vollständig verschoben werden. Prüfe Quell- und Zieljournal."
+    },
+    "share-with-players": "Aktuelle Seite teilen",
+    "no-players-journal": "Das Spielerjournal existiert nicht.",
+    "no-duplicated-journal": "Das Archivjournal existiert nicht.",
+    "successful": "Die Journalseite wurde erfolgreich mit den Spielern geteilt."
+  }
+}

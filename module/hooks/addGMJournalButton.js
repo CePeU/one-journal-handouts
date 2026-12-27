@@ -1,6 +1,12 @@
 import { SETTINGS } from "../settings/settings";
 import { CONSTANTS } from "../shared/constants";
 import { EVENTS } from "../shared/sockets";
+// AI: Load the destination selection helpers.
+import { aiChooseTarget, aiHasTargets } from "../shared/ai_journal-targets";
+// AI: Load the original-ID transfer helper.
+import { aiMoveWithCopy } from "../shared/ai_move-page";
+// AI: Access the new sharing option.
+import { AI_SETTINGS } from "../settings/ai_target-settings";
 
 /**
  * Add a button to the GM journal to share handouts to players
@@ -14,13 +20,15 @@ export const addGMJournalButton = () => {
 
       // Making sure settings are set
       const gmJournalId = game.settings.get(CONSTANTS.MODULE_NAME, SETTINGS.GM_JOURNAL);
-      const playersJournalId = game.settings.get(CONSTANTS.MODULE_NAME, SETTINGS.PLAYERS_JOURNAL);
+      // -AI: const playersJournalId = game.settings.get(CONSTANTS.MODULE_NAME, SETTINGS.PLAYERS_JOURNAL);
       const sharingMode = game.settings.get(CONSTANTS.MODULE_NAME, SETTINGS.SHARING_MODE);
       const duplicatedJournalId = game.settings.get(
         CONSTANTS.MODULE_NAME,
         SETTINGS.DUPLICATED_JOURNAL
       );
-      if (!gmJournalId || !playersJournalId) return;
+      // -AI: if (!gmJournalId || !playersJournalId) return;
+      // AI: Additional destinations work even without a configured primary journal.
+      if (!gmJournalId) return;
 
       // Add the button
       if (buttons.find((button) => button.class === CONSTANTS.MODULE_NAME)) return;
@@ -28,20 +36,43 @@ export const addGMJournalButton = () => {
         journal instanceof foundry.appv1.api.DocumentSheet ||
         journal instanceof foundry.applications.sheets.journal.JournalEntrySheet
       ) {
-        if (gmJournalId === "all" && journal.document.id === playersJournalId) return;
+        // -AI: if (gmJournalId === "all" && journal.document.id === playersJournalId) return;
+        // AI: Show the action only when another journal can be selected.
+        if (!aiHasTargets(journal.document.id)) return;
         if (gmJournalId !== "all" && journal.document.id !== gmJournalId) return;
 
         const action = async () => {
-          // Making sure players journal exists
-          const playersJournal = game.journal.get(playersJournalId);
-          if (!playersJournal)
-            return ui.notifications.error(
-              game.i18n.localize(`${CONSTANTS.MODULE_NAME}.no-players-journal`)
-            );
+          // -AI: Making sure players journal exists
+          // -AI: const playersJournal = game.journal.get(playersJournalId);
+          // -AI: if (!playersJournal)
+          // -AI:   return ui.notifications.error(
+          // -AI:     game.i18n.localize(`${CONSTANTS.MODULE_NAME}.no-players-journal`)
+          // -AI:   );
 
           // Get the currently viewed page
-          const pageId = journal.pagesInView[0]?.dataset?.pageId;
+          // -AI: const pageId = journal.pagesInView[0]?.dataset?.pageId;
+          // AI: Capture the currently selected V14 page before opening the destination dialog.
+          const pageId = journal.pageId ?? journal.pagesInView?.[0]?.dataset?.pageId;
           if (!pageId) return;
+
+          // AI: Open the destination selector and stop on cancellation.
+          const playersJournal = await aiChooseTarget(journal.document.id);
+          // AI: Verify that both documents still exist after the dialog.
+          if (!playersJournal || !journal.document.pages.has(pageId)) return;
+
+          // AI: Move the original with its ID when keeping a source copy in default mode.
+          if (sharingMode === "default" && game.settings.get(CONSTANTS.MODULE_NAME, AI_SETTINGS.KEEP_COPY)) {
+            // AI: Transfer the selected page and recreate a source copy.
+            const movedPage = await aiMoveWithCopy(journal.document, pageId, playersJournal);
+            // AI: Stop if the transfer failed.
+            if (!movedPage) return;
+            // AI: Share the transferred original using the existing socket workflow.
+            openJournal(playersJournal, movedPage.id);
+            // AI: Notify the GM after both operations succeeded.
+            ui.notifications.info(game.i18n.localize(`${CONSTANTS.MODULE_NAME}.successful`));
+            // AI: Skip the legacy cloning path.
+            return;
+          }
 
           // Check if page has already been created in the players journal (using flags)
           const existingPage = playersJournal.pages.find(
@@ -66,7 +97,9 @@ export const addGMJournalButton = () => {
                   game.i18n.localize(`${CONSTANTS.MODULE_NAME}.no-duplicated-journal`)
                 );
 
-              await createNewPage(journal, pageId, duplicatedJournal);
+              // -AI: await createNewPage(journal, pageId, duplicatedJournal);
+              // AI: Avoid creating a second copy in the chosen destination.
+              if (duplicatedJournal.id !== playersJournal.id) await createNewPage(journal, pageId, duplicatedJournal);
               deletePage(journal, pageId);
             }
 
@@ -85,6 +118,8 @@ export const addGMJournalButton = () => {
           icon: "fas fa-square-share-nodes fa-fw",
           label: `${CONSTANTS.MODULE_NAME}.share-with-players`,
           class: CONSTANTS.MODULE_NAME,
+          // AI: Provide the unique action identifier used by V14 header controls.
+          action: CONSTANTS.MODULE_NAME,
 
           onClick: action,
           onclick: action
@@ -150,7 +185,9 @@ const openJournal = (journal, pageId) => {
   if (openPage) {
     journal.sheet.render(true, {
       pageId,
-      sheetMode: foundry.applications.sheets.journal.JournalEntrySheet.VIEW_MODES
+      // -AI: sheetMode: foundry.applications.sheets.journal.JournalEntrySheet.VIEW_MODES
+      // AI: Open the specific original page in single-page mode.
+      mode: foundry.applications.sheets.journal.JournalEntrySheet.VIEW_MODES.SINGLE
     });
   }
 };

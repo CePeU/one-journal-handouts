@@ -1,0 +1,20 @@
+﻿#ojh-ai-targets .ai-target-list {
+  list-style: none;
+  padding: 0;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+#ojh-ai-targets .ai-target-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem;
+  border-bottom: 1px solid var(--color-border-light-2);
+  cursor: grab;
+}
+#ojh-ai-targets .ai-target-list span { flex: 1; }
+#ojh-ai-targets .ai-target-list button { flex: 0 0 auto; width: auto; }
+.ai-journal-tree { max-height: 55vh; overflow-y: auto; }
+.ai-journal-tree details { padding-left: 1rem; }
+.ai-journal-tree summary { cursor: pointer; padding: 0.25rem 0; }
+.ai-journal-tree label { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }

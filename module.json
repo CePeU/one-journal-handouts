@@ -2,7 +2,7 @@
   "id": "one-journal-handouts",
   "title": "One Journal Handouts",
   "description": "One Journal Handouts: an easy way to manage and share handouts.",
-  "version": "",
+  "version": "1.1.0",
   "library": "false",
   "compatibility": {
     "minimum": 14,
@@ -31,6 +31,11 @@
       "lang": "en",
       "name": "English",
       "path": "languages/en.json"
+    },
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "languages/ai_de.json"
     },
     {
       "lang": "fr",

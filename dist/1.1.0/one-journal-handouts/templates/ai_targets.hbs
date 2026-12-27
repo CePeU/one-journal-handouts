@@ -1,0 +1,24 @@
+﻿<section>
+  <p class="hint">{{localize "one-journal-handouts.ai.targets-hint"}}</p>
+  <div class="form-group">
+    <select data-journal-select>
+      <option value="">{{localize "one-journal-handouts.ai.choose"}}</option>
+      {{#each choices}}<option value="{{id}}">{{name}}</option>{{/each}}
+    </select>
+    <button type="button" data-add><i class="fas fa-plus"></i> {{localize "one-journal-handouts.ai.add"}}</button>
+  </div>
+  <ul data-targets class="ai-target-list">
+    {{#each targets}}
+    <li draggable="true" data-id="{{id}}">
+      <i class="fas fa-grip-vertical"></i><span data-name>{{name}}</span>
+      <button type="button" data-remove title="{{localize "one-journal-handouts.ai.remove"}}"><i class="fas fa-trash"></i></button>
+    </li>
+    {{/each}}
+  </ul>
+  <template><li draggable="true"><i class="fas fa-grip-vertical"></i><span data-name></span><button type="button" data-remove title="{{localize "one-journal-handouts.ai.remove"}}"><i class="fas fa-trash"></i></button></li></template>
+  <div class="form-group">
+    <label>{{localize "one-journal-handouts.ai.enable-picker"}}</label>
+    <input type="checkbox" name="picker" {{#if picker}}checked{{/if}}>
+  </div>
+  <footer class="form-footer"><button type="submit"><i class="fas fa-save"></i> {{localize "one-journal-handouts.base.validate"}}</button></footer>
+</section>

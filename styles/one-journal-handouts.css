@@ -1,3 +1,6 @@
+/* AI: Include the separate target configuration styles. */
+@import "./ai_targets.css";
+
 /* INTERNAL */
 #ojh-blacklist {
   /* -------------------------------------------- */

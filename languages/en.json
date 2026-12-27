@@ -19,6 +19,20 @@
         "description": "Check the boxes next to users you want to exclude from auto opening journal."
       }
     },
+    "ai": {
+      "targets": "Additional destination journals",
+      "configure": "Configure destinations",
+      "targets-hint": "Add and drag to reorder additional destinations. The configured players journal appears first.",
+      "choose": "Choose destination journal",
+      "browse": "Browse all journals…",
+      "add": "Add",
+      "remove": "Remove",
+      "enable-picker": "Allow selection from the journal folder tree",
+      "keep-copy": "Move original and keep a source copy",
+      "keep-copy-hint": "In Default sharing mode, move the selected page with its original ID and create a fresh copy at the source. Disable to retain the previous sharing behavior.",
+      "id-conflict": "A page with the original ID already exists in the destination journal.",
+      "move-failed": "The page transfer could not be completed. Check the source and destination journals."
+    },
     "share-with-players": "Share current page",
     "no-players-journal": "Players journal does not exist.",
     "no-duplicated-journal": "Duplicated journal does not exist.",
